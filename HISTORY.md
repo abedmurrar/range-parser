@@ -1,3 +1,19 @@
+1.3.1-fork.0 / unreleased
+=========================
+
+  * Fork of range-parser 1.3.0 at abedmurrar/range-parser, with the same behaviour
+    (jshttp/range-parser, by TJ Holowaychuk, Douglas Christopher Wilson and
+    contributors, MIT License), from jshttp/range-parser eba9c7a, the commit whose
+    `index.js` npm's 1.3.0 has
+  * Strict TypeScript in `src/`, compiled to CommonJS, with hand-written `index.d.ts`
+    in the shape of `@types/range-parser`
+  * `import` sees the same names as in 1.3.0 (no `__esModule`)
+  * Requires Node.js 22 or newer
+  * No `var`: `const` and `let` (Biome's `noVar` rule)
+  * Tests on `node:test`; the range checks assert (upstream's called deep-equal
+    without asserting), plus a differential test against range-parser 1.3.0
+  * CI: Node.js 22, 24 and 26 on Linux and Windows, 100% coverage, benchmark
+
 1.2.1 / 2019-05-10
 ==================
 
