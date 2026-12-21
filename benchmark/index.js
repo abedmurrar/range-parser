@@ -15,7 +15,7 @@ const cases = {
   'a suffix': [1000, 'bytes=-200'],
   'three ranges': [1000, 'bytes=0-99,200-299,500-'],
   'six ranges, combined': [1000, 'bytes=0-9,10-19,5-30,100-200,150-250,900-', { combine: true }],
-  'invalid': [1000, 'bytes=x-1']
+  invalid: [1000, 'bytes=x-1']
 }
 
 async function main() {
