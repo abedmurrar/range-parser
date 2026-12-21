@@ -8,6 +8,28 @@
 
 Range header field parser.
 
+## This fork
+
+This is [abedmurrar/range-parser](https://github.com/abedmurrar/range-parser), a fork of
+[jshttp/range-parser](https://github.com/jshttp/range-parser) used by
+[abedmurrar/express](https://github.com/abedmurrar/express). It behaves
+exactly as the range-parser 1.3.0 on npm does (a differential test calls both
+with random `Range` headers, sizes of every type and options, and compares
+every result, error, conversion of `size` and read of `options`), and differs
+only in how it is built:
+
+  * strict TypeScript in `src/`, compiled to CommonJS (never ESM-only, so it
+    stays on 1.x: 2.0.0 is ESM-only), with a hand-written `index.d.ts` in the
+    shape of `@types/range-parser`
+  * Node.js 22 or newer
+  * tests on `node:test`, with 100% coverage, and a benchmark against 1.3.0
+
+Its default branch `1.x` starts at jshttp/range-parser `eba9c7a`, the commit
+whose `index.js` npm's 1.3.0 has. The upstream tag `v1.3.0` is two commits
+later, with changes npm's 1.3.0 doesn't have (jshttp/range-parser#63 and #66).
+
+It is not published to npm: abedmurrar/express vendors it.
+
 ## Installation
 
 This is a [Node.js](https://nodejs.org/en/) module available through the
@@ -17,6 +39,8 @@ This is a [Node.js](https://nodejs.org/en/) module available through the
 ```sh
 $ npm install range-parser
 ```
+
+(That installs upstream's package. This fork isn't on npm; see "This fork".)
 
 ## API
 
